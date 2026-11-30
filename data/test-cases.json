@@ -2176,6 +2176,29 @@
     ]
   },
   {
+    "file": "apps/web/e2e/innen-aussen-zeile.spec.ts",
+    "category": "E2E Tests (Playwright)",
+    "kind": "e2e (Playwright)",
+    "tests": [
+      {
+        "name": "Prüfung im Import-Schritt: Zeile angehakt, ein Messlauf bis zum Import, Fassade bis ins GAEB",
+        "modifier": null
+      },
+      {
+        "name": "Ein Haken nach der Prüfung prüft nicht neu, der Import misst dann einmal (AK9, AK8)",
+        "modifier": null
+      },
+      {
+        "name": "Abgewählt fehlen die Wände der Zeile in Szene und Mengen, auch nach dem Neuladen und im GAEB (AK5, AK11, AK13)",
+        "modifier": null
+      },
+      {
+        "name": "Ohne Abwahl misst der Import wie vorher: angehakt mehr Fassade als abgewählt",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/e2e/innenhof.spec.ts",
     "category": "E2E Tests (Playwright)",
     "kind": "e2e (Playwright)",
@@ -2193,6 +2216,14 @@
     "tests": [
       {
         "name": "Innenwände mit Außenfläche zählen erst mitgemessen zur Fassade (#693)",
+        "modifier": null
+      },
+      {
+        "name": "Eine Innenwand mit Außentür zählt ohne Mitmessen zur Fassade (#678)",
+        "modifier": null
+      },
+      {
+        "name": "Ein Projekt von vor #678 misst die Innenwand mit Außentür wie vorher",
         "modifier": null
       }
     ]
@@ -2276,6 +2307,10 @@
     "tests": [
       {
         "name": "Bauteil anklicken, Bereich zuweisen — Menge folgt, Summe bleibt, bis GAEB und PDF (#347)",
+        "modifier": null
+      },
+      {
+        "name": "Auswahl nennt ihre Herkunft, Zuweisen zeigt das Ergebnis vorab, die Liste färbt beim Überfahren (#936)",
         "modifier": null
       },
       {
@@ -2757,6 +2792,21 @@
     ]
   },
   {
+    "file": "apps/web/e2e/menge-von-hand.spec.ts",
+    "category": "E2E Tests (Playwright)",
+    "kind": "e2e (Playwright)",
+    "tests": [
+      {
+        "name": "Menge überschreiben → Zeichen in Kalkulation und LV → Zurücksetzen → gerechneter Wert",
+        "modifier": null
+      },
+      {
+        "name": "Menge je Los von Hand: das LV zählt sie unter „Gesamt\" und ihrem Los, die Kalkulation nicht; Zurücksetzen im Los",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/e2e/mengen-deeplink.spec.ts",
     "category": "E2E Tests (Playwright)",
     "kind": "e2e (Playwright)",
@@ -2899,7 +2949,7 @@
         "modifier": null
       },
       {
-        "name": "Fassade aufteilen im 3D: Farben nur bei offener Liste, Überfahren hebt hervor, Zusammenlegen vereint (#686, Epic #932 S6)",
+        "name": "Aufteilung im 3D: Farben nur bei offener Liste, Überfahren hebt hervor, Zusammenlegen vereint (#686, Epic #932 S6)",
         "modifier": null
       },
       {
@@ -3163,7 +3213,7 @@
         "modifier": null
       },
       {
-        "name": "Alle Bereiche farbig, Umgebung stellt den gewählten vor den Rest, Strg-Klick nimmt Öffnungen dazu",
+        "name": "Nur der gewählte Bereich farbig, Umgebung stellt ihn vor den Rest, Strg-Klick nimmt Öffnungen dazu",
         "modifier": null
       },
       {
@@ -3171,7 +3221,7 @@
         "modifier": null
       },
       {
-        "name": "Die Standard-Fassade eines Bestandsmodells steht farbig mit Kontur, Umgebung wirkt",
+        "name": "Die Standard-Fassade eines Bestandsmodells steht farbig, Umgebung wirkt",
         "modifier": null
       },
       {
@@ -3803,6 +3853,21 @@
       {
         "name": "Ein Anbau bis ans Gelände gehört zum Gebäudeumfang, Schacht und Bau unter Gelände nicht (#338)",
         "modifier": null
+      },
+      {
+        "name": "Ohne frei stehende Wände und Sporne steht der Haken der 50-cm-Regel nicht da",
+        "modifier": null
+      }
+    ]
+  },
+  {
+    "file": "apps/web/e2e/untersicht-gedaemmt.spec.ts",
+    "category": "E2E Tests (Playwright)",
+    "kind": "e2e (Playwright)",
+    "tests": [
+      {
+        "name": "Gedämmte Untersichten: Dämmplatte und gewählter Unterzug werden ein Bereich mit eigenem System bis ins GAEB",
+        "modifier": null
       }
     ]
   },
@@ -4002,7 +4067,7 @@
     "kind": "e2e (Playwright)",
     "tests": [
       {
-        "name": "Zuordnung je Wandtyp: Revit-Instanztypen stehen in der Zeile ihres Wandtyps, nicht je Wand",
+        "name": "Kategorie je Wandtyp: Revit-Instanztypen stehen in der Zeile ihres Wandtyps, nicht je Wand",
         "modifier": null
       }
     ]
@@ -4040,6 +4105,10 @@
     "tests": [
       {
         "name": "grafental.ifc.gz: bekannte Abweichungen, jede erklärt",
+        "modifier": null
+      },
+      {
+        "name": "grafental.ifc.gz: jede Position nennt ihre Herkunft",
         "modifier": null
       },
       {
@@ -4082,6 +4151,10 @@
       },
       {
         "name": "grafental.ifc.gz: elf verglaste Räume, eine Ansicht",
+        "modifier": null
+      },
+      {
+        "name": "grafental.ifc.gz: Außenöffnung nimmt ihre Wand mit (#678)",
         "modifier": null
       },
       {
@@ -4290,6 +4363,10 @@
         "modifier": null
       },
       {
+        "name": "nennt die Regel der gedämmten Untersichten nur, wenn das Projekt welche trägt (#1021)",
+        "modifier": null
+      },
+      {
         "name": "die Laibungstiefe behauptet keinen Aufschlag, wo keiner stattfand",
         "modifier": null
       },
@@ -4390,6 +4467,10 @@
         "modifier": null
       },
       {
+        "name": "nennt die Innenwände, die ihr Außenfenster oder ihre Außentür mitnimmt, und die Regel nur mit ihr",
+        "modifier": null
+      },
+      {
         "name": "nennt die Loggia-Wände mit Anzahl, Fläche und den Schwellen der Regel",
         "modifier": null
       },
@@ -4466,7 +4547,7 @@
         "modifier": null
       },
       {
-        "name": "nennt die mitgemessenen Fassaden-Teilbereiche",
+        "name": "nennt die mitgemessenen Fassadenteile",
         "modifier": null
       },
       {
@@ -6868,6 +6949,65 @@
     ]
   },
   {
+    "file": "apps/web/src/ifcAussenoeffnungNimmtWand.test.ts",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "zählt die Innenwand mit Außenfläche zur Fassade, in der eine Außentür sitzt",
+        "modifier": null
+      },
+      {
+        "name": "lässt die Wand weg, wenn die Zeile „Innenwände mit Außenfläche“ abgewählt ist; die Tür folgt ihr",
+        "modifier": null
+      },
+      {
+        "name": "übermisst die Tür unter VOB, weil ihre Wand jetzt zählt",
+        "modifier": null
+      },
+      {
+        "name": "behält die Wand in ihrer Zeile, auch wenn die Gruppe mitgemessen wird",
+        "modifier": null
+      },
+      {
+        "name": "zeigt die Wände in Mengen in einer eigenen Zeile der Gruppe",
+        "modifier": null
+      },
+      {
+        "name": "zählt die Wand auch, wenn die Türen abgewählt sind",
+        "modifier": null
+      },
+      {
+        "name": "eine Innentür nimmt ihre Wand nicht mit",
+        "modifier": null
+      },
+      {
+        "name": "lässt ein Modell ohne Außenwände, wie es ist",
+        "modifier": null
+      },
+      {
+        "name": "führt das Außenfenster der Innenwand in der Öffnungsliste der Fassade",
+        "modifier": null
+      },
+      {
+        "name": "lässt ein Außenfenster in einer innen klassifizierten Tragschale der Vorsatzwand folgen",
+        "modifier": null
+      },
+      {
+        "name": "jede Öffnung mit Laibung steht in der Öffnungsliste (alle Fixtures)",
+        "modifier": null
+      },
+      {
+        "name": "wählt das Fenster nicht vor und gibt ihm keine Laibung",
+        "modifier": null
+      },
+      {
+        "name": "wählt eine Außentür dort ebenso nicht vor",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/src/ifcAussenseite.test.ts",
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
@@ -7277,6 +7417,37 @@
       },
       {
         "name": "schaltet sich ab, wo das Modell keine Kontur hergibt",
+        "modifier": null
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/ifcInnenAussenZeile.test.ts",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "führt jede Innenwand, die mit dem Import kommt, und keine andere",
+        "modifier": null
+      },
+      {
+        "name": "führt auch eine Wand hinter WDVS, denn auch sie kommt mit dem Import",
+        "modifier": null
+      },
+      {
+        "name": "führt die Innenwand an einer Loggia",
+        "modifier": null
+      },
+      {
+        "name": "nimmt die Wände abgewählt aus Szene, Messung und Mengen, die übrigen messen gleich",
+        "modifier": null
+      },
+      {
+        "name": "nimmt abgewählt auch gewählte Innenwände der Zeile heraus",
+        "modifier": null
+      },
+      {
+        "name": "rechnet Umfang, Grundfläche und Ecken ohne die abgewählten Wände, auch mit dem Haken „Innenwände“",
         "modifier": null
       }
     ]
@@ -8355,6 +8526,26 @@
       {
         "name": "abgewählt misst sie nichts",
         "modifier": null
+      },
+      {
+        "name": "lässt den geladenen Außen-Unterzug aus dem Umriss — Gebäudeumfang und Grundfläche bleiben die des Hauses",
+        "modifier": null
+      },
+      {
+        "name": "zählt die Dämmplatte unter der Decke — nicht die unter der Laubengang-Platte und nicht die am Gelände",
+        "modifier": null
+      },
+      {
+        "name": "lädt den Außen-Unterzug, zählt ihn aber erst nach der Wahl — mit seiner freien Fläche",
+        "modifier": null
+      },
+      {
+        "name": "eine Decke, unter der eine gezählte Dämmplatte klebt, lässt sich nicht als Untersicht wählen",
+        "modifier": null
+      },
+      {
+        "name": "eine geladene Decke ohne passenden Namen lässt sich wählen und zählt mit ihrer Grundfläche",
+        "modifier": null
       }
     ]
   },
@@ -8666,6 +8857,14 @@
     "tests": [
       {
         "name": "nimmt in die Fassade nur Gemessenes auf, mitgemessene Teilbereiche eingeschlossen",
+        "modifier": null
+      },
+      {
+        "name": "belegt Untersichten nur vor, wo die Platte eine Oberseite in der Szene hat (#721, #1021)",
+        "modifier": null
+      },
+      {
+        "name": "belegt eine Außenöffnung ohne Fassadenwand nicht vor",
         "modifier": null
       },
       {
@@ -9739,6 +9938,14 @@
         "modifier": null
       },
       {
+        "name": "trennt die Wände einer Füllung vom Rest: Fenster und Türen tragen keinen Beitrag und bleiben ganz farbig",
+        "modifier": null
+      },
+      {
+        "name": "gibt für dieselbe Menge dieselben Teile zurück — sonst baute jede Hervorhebung bei jedem Klick neu",
+        "modifier": null
+      },
+      {
         "name": "enthält genau die Bauteile, die der Filter ausblendet, mit ihren Kanten",
         "modifier": null
       },
@@ -10351,6 +10558,29 @@
       },
       {
         "name": "übersetzt den eigenen Abbruch-Rückfall und lässt die Ausnahme stehen",
+        "modifier": null
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/randKanten.test.ts",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "umfasst ein Band mit seinen vier Seiten, ohne die Diagonale",
+        "modifier": null
+      },
+      {
+        "name": "lässt die Naht zwischen zwei Stücken eines Linienzugs weg",
+        "modifier": null
+      },
+      {
+        "name": "erkennt die Naht auch, wo ihre Ecken um Rundungsrauschen um null liegen",
+        "modifier": null
+      },
+      {
+        "name": "hält Ecken auseinander, die weniger als einen Meter auseinanderliegen",
         "modifier": null
       }
     ]
@@ -11138,6 +11368,37 @@
     ]
   },
   {
+    "file": "apps/web/src/umrissWahl.test.ts",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "nennt, um wie viele Meter die 50-cm-Regel den Gebäudeumfang ändert",
+        "modifier": null
+      },
+      {
+        "name": "ist null, wenn beide Umrisse gleich lang sind — der Haken bewirkte nichts",
+        "modifier": null
+      },
+      {
+        "name": "misst an der Variante mit gefülltem Hof, wenn das Projekt den Hof als Gebäude zählt",
+        "modifier": null
+      },
+      {
+        "name": "ist null ohne geladenes Modell",
+        "modifier": null
+      },
+      {
+        "name": "nennt die Bauteile, die die 50-cm-Regel aus dem Umriss nimmt, und keins, das im Haus bleibt",
+        "modifier": null
+      },
+      {
+        "name": "ist leer, wenn die Regel den Umriss nicht ändert, und ohne Modell",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/src/useEinmaligerSprung.test.tsx",
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
@@ -11167,6 +11428,10 @@
       },
       {
         "name": "ohne Szene gibt es keine Lose, und mit ihr wird gemessen",
+        "modifier": null
+      },
+      {
+        "name": "zwei Aufrufer bekommen dasselbe Objekt und damit dieselben, einmal gerechneten Positionen",
         "modifier": null
       }
     ]
@@ -11352,7 +11617,11 @@
     "kind": "unit (Vitest, Web)",
     "tests": [
       {
-        "name": "färbt jeden Bereich in seiner Farbe: den gewählten über `facadeIds`, die anderen daneben, Flächen ohne Bereich nicht",
+        "name": "färbt den gewählten Bereich über `facadeIds`, die übrigen Bereiche und Flächen ohne Bereich nicht",
+        "modifier": null
+      },
+      {
+        "name": "färbt die mitangezeigten Bereiche (Strg-Klick) in ihrer Farbe mit",
         "modifier": null
       },
       {
@@ -11360,15 +11629,43 @@
         "modifier": null
       },
       {
-        "name": "färbt ohne gewählten Bereich trotzdem alle",
+        "name": "färbt ohne gewählten Bereich nichts",
         "modifier": null
       },
       {
-        "name": "hebt den gewählten Bereich mit einer Kontur hervor, ohne den anderen die Farbe zu nehmen",
+        "name": "färbt den Bereich unter dem Zeiger in der Liste mit, ohne ihn nach vorn zu stellen",
+        "modifier": null
+      },
+      {
+        "name": "ändert beim Überfahren nichts, wo der Bereich schon farbig steht oder ein anderes Farbsystem gilt",
+        "modifier": null
+      },
+      {
+        "name": "rahmt den gewählten Bereich nicht — der Rahmen gehört allein der Auswahl",
+        "modifier": null
+      },
+      {
+        "name": "füllt Bauteile so deckend wie gezeichnete Flächen, damit beide in derselben Farbe gleich aussehen",
         "modifier": null
       },
       {
         "name": "kennt kein Rot und kein Grün der Mengen — außer beim Zählen",
+        "modifier": null
+      },
+      {
+        "name": "jedes ausgewählte Bauteil in der Farbe seines Bereichs, auch eines nicht angezeigten; ohne Bereich Graustufe 4",
+        "modifier": null
+      },
+      {
+        "name": "ist nie blau und kräftiger als die Bereichsfarbe daneben",
+        "modifier": null
+      },
+      {
+        "name": "ohne Auswahl nichts",
+        "modifier": null
+      },
+      {
+        "name": "nennt je Bereich seine ausgewählten Bauteile, in der Reihenfolge der Liste, die ohne Bereich zuletzt",
         "modifier": null
       },
       {
@@ -11384,7 +11681,7 @@
         "modifier": null
       },
       {
-        "name": "Zählen zeigt die Mengenfarben im Zweiton statt der Bereiche, ohne Kontur",
+        "name": "Zählen zeigt die Mengenfarben im Zweiton statt der Bereiche, ohne Rahmen",
         "modifier": null
       },
       {
@@ -11412,7 +11709,7 @@
         "modifier": null
       },
       {
-        "name": "die gewählte Standard-Fassade steht farbig mit Kontur, und „Umgebung“ wirkt",
+        "name": "die gewählte Standard-Fassade steht farbig, und „Umgebung“ wirkt",
         "modifier": null
       },
       {
@@ -11420,7 +11717,7 @@
         "modifier": null
       },
       {
-        "name": "Los: ein Bereich behält seine Farbe nur, wo kein Los möglich ist — auch der gewählte",
+        "name": "Los: ein Bereich behält seine Farbe nur, wo kein Los möglich ist — auch der gewählte, und auch die übrigen",
         "modifier": null
       },
       {
@@ -11428,7 +11725,7 @@
         "modifier": null
       },
       {
-        "name": "die Auswahl liegt in beiden Stufen blau obenauf und steht auch unter Aus im Bild",
+        "name": "die Auswahl liegt obenauf und steht auch unter Aus im Bild — unter Bereich in ihrer Bereichsfarbe, unter Los blau",
         "modifier": null
       },
       {
@@ -12220,6 +12517,14 @@
     "kind": "unit (Vitest, Web)",
     "tests": [
       {
+        "name": "nennt vor dem Übernehmen die Fläche und das System — beim Anstrich ohne System",
+        "modifier": null
+      },
+      {
+        "name": "schweigt ohne Fläche und sobald der Bereich besteht; ein Bestandsprojekt bekommt den Hinweis auf den neuen Import",
+        "modifier": null
+      },
+      {
         "name": "nennt vor dem ersten Übernehmen die Vorwahl „nach Oberflächen\" mit der Zahl der Bereiche, die entstehen",
         "modifier": null
       },
@@ -12304,6 +12609,10 @@
       },
       {
         "name": "veraltet mit jedem Grund, der zutrifft — in fester Reihenfolge",
+        "modifier": null
+      },
+      {
+        "name": "veraltet mit eigenem Grund, wenn eine gedämmte Untersicht noch keinen Bereich hat — außer er ist gelöscht (#1021)",
         "modifier": null
       },
       {
@@ -12435,6 +12744,10 @@
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
     "tests": [
+      {
+        "name": "ein geladener Außen-Unterzug ist Kandidat: ungewählt steht er rot und im Fuß, als gedämmte Untersicht gewählt nicht",
+        "modifier": null
+      },
       {
         "name": "sind die importierten Außenwände, Außenstützen und Außenträger — keine Innenwand, kein Geländer, keine Platte",
         "modifier": null
@@ -13026,6 +13339,26 @@
       {
         "name": "trägt keinen Umgebungs-Schalter",
         "modifier": null
+      },
+      {
+        "name": "zeigt die Statuszeile und sperrt „Importieren“, solange geprüft wird",
+        "modifier": null
+      },
+      {
+        "name": "sperrt „Importieren“ auch, bevor die Prüfung gestartet ist",
+        "modifier": null
+      },
+      {
+        "name": "führt nach der Prüfung die Zeile mit Anzahl, Erklärung und Haken, der Zähler nimmt sie mit",
+        "modifier": null
+      },
+      {
+        "name": "sagt, wenn der Import angehalten hat, weil andere Innenwände mitkommen",
+        "modifier": null
+      },
+      {
+        "name": "sagt eigens, wenn mit der Auswahl keine Innenwände mit Außenfläche mehr mitkommen",
+        "modifier": null
       }
     ]
   },
@@ -13074,6 +13407,10 @@
         "modifier": null
       },
       {
+        "name": "bietet „Untersichten\" und „Gedämmte Untersichten\" nur an, wenn die Auswahl ein liegendes Bauteil trägt",
+        "modifier": null
+      },
+      {
         "name": "ganze Wandtypen mit Ausnahmen: keine aktive Option, der Hinweis nennt, was zurückgesetzt wird",
         "modifier": null
       },
@@ -13099,6 +13436,33 @@
       },
       {
         "name": "„Umgebung\" steht rechts in der Werkzeugzeile als blauer Ansichtsschalter und schaltet",
+        "modifier": null
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/ifcViewer/innenAussenZeile.test.ts",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "nimmt die Wände der Zeile aus „Innenwände“ und führt sie in einer eigenen, vorab angehakten Zeile",
+        "modifier": null
+      },
+      {
+        "name": "lässt „Innenwände“ weg, wenn alle in der Zeile stehen, und ändert ohne Zeile nichts",
+        "modifier": null
+      },
+      {
+        "name": "prüft nach einem Haken nicht neu, nur nach „als Wand“ und umgebauten Gruppen",
+        "modifier": null
+      },
+      {
+        "name": "nimmt das Ergebnis nur für dieselbe Auswahl, auch in anderer Reihenfolge",
+        "modifier": null
+      },
+      {
+        "name": "vergleicht die Wände, nicht die Reihenfolge",
         "modifier": null
       }
     ]
@@ -13521,6 +13885,65 @@
     ]
   },
   {
+    "file": "apps/web/src/ifcViewer/useImportAuswahl.test.tsx",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "nimmt beim Import das Ergebnis der Prüfung, solange die Auswahl gleich ist (AK8)",
+        "modifier": null
+      },
+      {
+        "name": "prüft nach einem Haken nicht neu; der Import misst und importiert bei gleicher Zeile",
+        "modifier": null
+      },
+      {
+        "name": "hält an, wenn der Import andere Innenwände bringt; der zweite Klick importiert ohne neue Messung",
+        "modifier": null
+      },
+      {
+        "name": "sagt eigens, wenn keine Innenwände mehr mitkommen",
+        "modifier": null
+      },
+      {
+        "name": "hält mit abgewählter Zeile und „Innenwände“ an, denn die Vorschau zeigte die neuen Wände dort",
+        "modifier": null
+      },
+      {
+        "name": "hält mit abgewählter Zeile ohne „Innenwände“ nicht an, denn keine dieser Wände kommt mit",
+        "modifier": null
+      },
+      {
+        "name": "hält nach einer gescheiterten Prüfung an, wenn der Import Innenwände mit Außenfläche bringt",
+        "modifier": null
+      },
+      {
+        "name": "übernimmt beim Wiederimport die Abwahl des vorigen Imports (AK11)",
+        "modifier": null
+      },
+      {
+        "name": "Abbrechen während der Messung: Ergebnis frei, keine Zeile, Statuszeile weg, Modell zu (AK6)",
+        "modifier": null
+      },
+      {
+        "name": "Abbrechen, bevor die Prüfung misst: Das verworfene Modell wird nicht gemessen (AK6)",
+        "modifier": null
+      },
+      {
+        "name": "Löschen, bevor die Prüfung misst: Das verworfene Modell wird nicht gemessen",
+        "modifier": null
+      },
+      {
+        "name": "gibt ein veraltetes Prüfergebnis frei, bevor der Import neu misst",
+        "modifier": null
+      },
+      {
+        "name": "Dateiwechsel während der Prüfung: Das alte Modell wird nicht gemessen und geschlossen (AK6)",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/src/ifcViewer/useImportPersistenz.test.tsx",
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
@@ -13540,6 +13963,25 @@
     ]
   },
   {
+    "file": "apps/web/src/ifcViewer/useZielLeiste.test.tsx",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "bietet die Untersicht-Ziele nur, wenn die Auswahl ein liegendes Bauteil trägt",
+        "modifier": null
+      },
+      {
+        "name": "steht die ganze Auswahl in einer Untersicht, ist das ihr Ziel — auch bei ganzen Typen",
+        "modifier": null
+      },
+      {
+        "name": "ein Untersicht-Ziel legt je Bauteil; „Nicht mitzählen\" an ganzen Typen nimmt die Untersicht heraus, ohne die Typregel zu rufen (Review UI-5)",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/src/ifcViewer/useZuordnung.test.tsx",
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
@@ -13550,6 +13992,10 @@
       },
       {
         "name": "„Sockel\" verschiebt eine Wand aus der Fassade; ein Fenster ohne Wandmaß bleibt, wo es ist",
+        "modifier": null
+      },
+      {
+        "name": "„Gedämmte Untersichten\" nimmt die Platte und den Träger, nicht die Wand; „Untersichten\" holt sie von dort herüber, „Nicht mitzählen\" nimmt sie heraus",
         "modifier": null
       }
     ]
@@ -14697,6 +15143,14 @@
         "modifier": null
       },
       {
+        "name": "misst die gedämmte Untersicht je Los, getrennt von der Untersicht der Laubengang-Platten",
+        "modifier": null
+      },
+      {
+        "name": "eine gedämmte Untersicht ohne Los steht unter „ohne Los\"; Lose und Rest ergeben das Ganze",
+        "modifier": null
+      },
+      {
         "name": "gibt einem Dach kein Los, auch nicht „ohne Los\" — ein gespeicherter Eintrag wirkt nicht",
         "modifier": null
       },
@@ -15264,6 +15718,10 @@
       },
       {
         "name": "zählt einen gespeicherten Dach-Eintrag nicht unter den Zuordnungen des Loses",
+        "modifier": null
+      },
+      {
+        "name": "nennt eine gedämmte Untersicht im Hinweis bei ihrer Art",
         "modifier": null
       },
       {
@@ -18800,6 +19258,18 @@
         "modifier": null
       },
       {
+        "name": "gibt einem neuen Projekt kein Gelb und kein Schwarz, sondern den Ton, der am weitesten von den Bereichen weg liegt",
+        "modifier": null
+      },
+      {
+        "name": "nimmt Schwarz nur, wenn sonst nichts frei ist",
+        "modifier": null
+      },
+      {
+        "name": "vergibt Bereich um Bereich erst die Töne fern von StoYellow, Schwarz zuletzt",
+        "modifier": null
+      },
+      {
         "name": "neue Projekte bekommen Fassade, Sockel und Öffnungen in den Farben des Farbcodes",
         "modifier": null
       },
@@ -20181,6 +20651,10 @@
       },
       {
         "name": "jedes Los-LV ist gültig",
+        "modifier": null
+      },
+      {
+        "name": "die gedämmten Untersichten sind gültig, im Ganzen und je Los, und die Lose ergeben das Ganze",
         "modifier": null
       },
       {
@@ -22082,7 +22556,7 @@
         "modifier": null
       },
       {
-        "name": "klassifiziert Fassaden-Teilbereiche korrekt (TEST-1)",
+        "name": "klassifiziert Fassadenteile korrekt (TEST-1)",
         "modifier": null
       },
       {
@@ -24464,6 +24938,30 @@
       {
         "name": "ifcMengenDerSzene: ohne Laibungslänge die repräsentative Tiefe nach der Regel",
         "modifier": null
+      },
+      {
+        "name": "die Menge eines Bereichs ist die Zahl, mit der seine Positionen rechnen — ohne die Öffnungen der Wand ohne Dämmung",
+        "modifier": null
+      },
+      {
+        "name": "die Positionen lesen Ausschreibungsart, Dokumentsprache und Detail-Katalog wie das LV",
+        "modifier": null
+      },
+      {
+        "name": "die Fläche eines Systems ist die Summe der Flächen seiner Bereiche; „wie bisher“ zählt den Nenner mit dem Fenster der Wand ohne Dämmung (#1248)",
+        "modifier": null
+      },
+      {
+        "name": "die Summe ist die Summe der Positionen, einmal je Mengensatz gerechnet; das System trägt ihren Teil wie bisher",
+        "modifier": null
+      },
+      {
+        "name": "ohne Größen: Kalkulation nur mit den Handpositionen, die Kopfzeile wie bisher mit leeren Größen (#1251)",
+        "modifier": null
+      },
+      {
+        "name": "die Vorschau an anderen Bereichen rechnet denselben Weg wie der Stand mit diesen Bereichen",
+        "modifier": null
       }
     ]
   },
@@ -24478,6 +24976,10 @@
       },
       {
         "name": "jedes Los und der Rest „ohne Los\" ist ein Mengensatz, und Σ über die Teile ist das Ganze",
+        "modifier": null
+      },
+      {
+        "name": "die Menge eines Bereichs je Los summiert sich zur Menge des Bereichs",
         "modifier": null
       },
       {
@@ -25346,7 +25848,7 @@
         "modifier": null
       },
       {
-        "name": "„Fassade aufteilen\" lässt die Bereiche stehen und nimmt ihre Wände in keine Gruppe",
+        "name": "„Aufteilung\" lässt die Bereiche stehen und nimmt ihre Wände in keine Gruppe",
         "modifier": null
       },
       {
@@ -25568,6 +26070,61 @@
       },
       {
         "name": "auch waagerecht, etwa auf einem Dach",
+        "modifier": null
+      }
+    ]
+  },
+  {
+    "file": "packages/core/test/positionsHerkunft.test.ts",
+    "category": "Core Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Core)",
+    "tests": [
+      {
+        "name": "jede Positionsart liefert ihre Herkunft",
+        "modifier": null
+      },
+      {
+        "name": "eine Detailposition eines Anschlusspunkts nennt ihren gerechneten Wert",
+        "modifier": null
+      },
+      {
+        "name": "marktüblich: die Hauptposition trägt eine Menge von Hand, sobald ein eingeschmolzener Teil eine trägt (A10)",
+        "modifier": null
+      },
+      {
+        "name": "der Mengensatz trägt dieselbe Herkunft, auch ohne Größen",
+        "modifier": null
+      },
+      {
+        "name": "Zurücksetzen nimmt nur die Menge von Hand zurück; EP, Text und Merkmale bleiben (A4)",
+        "modifier": null
+      },
+      {
+        "name": "die Hinweiszeile zählt Mengen und Positionen von Hand, ohne Pauschal- und Bedarfspositionen",
+        "modifier": null
+      },
+      {
+        "name": "eine Menge je Los von Hand nennt, was das Los ohne sie trüge; eine Handposition bleibt von Hand angelegt",
+        "modifier": null
+      },
+      {
+        "name": "ein Preis je Los ist keine Menge von Hand",
+        "modifier": null
+      },
+      {
+        "name": "misst Sto-Sim die Zeile nicht je Los, fehlt der gerechnete Wert (A8)",
+        "modifier": null
+      },
+      {
+        "name": "pauschal bleibt pauschal, auch mit einer Menge je Los",
+        "modifier": null
+      },
+      {
+        "name": "der Bedarf ist der des Loses",
+        "modifier": null
+      },
+      {
+        "name": "marktüblich: eine Menge je Los an der Hauptposition zählt",
         "modifier": null
       }
     ]
@@ -27918,6 +28475,14 @@
         "modifier": null
       },
       {
+        "name": "führt Innenwände mit Außenöffnung in der eigenen Zeile, mit und ohne mitmessen",
+        "modifier": null
+      },
+      {
+        "name": "führt keine eigene Zeile, wenn die Wand mit Außenöffnung nicht zur Fassade zählt",
+        "modifier": null
+      },
+      {
         "name": "behält die Zeilen-id beim Einschalten von mitmessen",
         "modifier": null
       },
@@ -28338,6 +28903,118 @@
       },
       {
         "name": "das Aufmaßblatt weist die Untersicht Platte für Platte nach, in der Farbe des Bereichs",
+        "modifier": null
+      },
+      {
+        "name": "eine Platte mit Dämmstoff, Außen-Wort und „Decke\" im Typnamen ist eine gedämmte Untersicht, auch in den Zielsprachen",
+        "modifier": null
+      },
+      {
+        "name": "die Revit-Familie „Basisdecke:\" macht keine Platte zur Untersicht; Sockel-, Dach- und Innendämmung bleiben, wo sie waren",
+        "modifier": null
+      },
+      {
+        "name": "eine Familie mit Leerzeichen und ein „Decke\" ohne Unterseite machen keine gedämmte Untersicht (Review KERN-2)",
+        "modifier": null
+      },
+      {
+        "name": "ein Sturz in der Außenwand ist kein Außen-Unterzug (Review KERN-4)",
+        "modifier": null
+      },
+      {
+        "name": "ein Träger mit Außen-Wort im Namen, den das Modell als innen führt, ist ein Außen-Unterzug",
+        "modifier": null
+      },
+      {
+        "name": "eine ältere Auswahl nimmt die neuen Gruppen mit, wenn ihre alte Gruppe gewählt war",
+        "modifier": null
+      },
+      {
+        "name": "als Untersicht wählbar sind liegende Bauteile — keine Wand, kein Fenster",
+        "modifier": null
+      },
+      {
+        "name": "ein Träger ohne freie Messung zählt 0 — nicht mit der Oberseite, auf der die Decke liegt (Review Runde 2, SPEC-1)",
+        "modifier": null
+      },
+      {
+        "name": "ein Bauteil steht in höchstens einer der beiden Untersichten",
+        "modifier": null
+      },
+      {
+        "name": "zählt die Dämmplatte über dem Gelände, nicht die am Gelände und nicht die aufliegende",
+        "modifier": null
+      },
+      {
+        "name": "unter einer gezählten Laubengang-Platte zählt sie nicht — deren Untersicht steht schon bei den Untersichten",
+        "modifier": null
+      },
+      {
+        "name": "eine Platte, unter der eine gezählte Dämmplatte klebt, ist bekannt — ihre Unterseite zählt schon (Abschlussreview B1)",
+        "modifier": null
+      },
+      {
+        "name": "je Dämmplatte ihre Grundfläche, je gewähltem Unterzug seine frei gemessene Fläche — mit Beleg je Bauteil",
+        "modifier": null
+      },
+      {
+        "name": "keine Fläche zählt zweimal: Was unter „Untersichten\" steht, zählt dort",
+        "modifier": null
+      },
+      {
+        "name": "der Bereich rechnet seine Flächengrößen mit der gedämmten Untersicht",
+        "modifier": null
+      },
+      {
+        "name": "startet mit dem vorbelegten System, nicht mit dem der Fassade, und steht hinter den Untersichten vor den Fertigteilen",
+        "modifier": null
+      },
+      {
+        "name": "ein zweites Übernehmen lässt die Reihenfolge der beiden Untersichten stehen (Review KERN-1)",
+        "modifier": null
+      },
+      {
+        "name": "folgt der Fassade nie, hat seine eigene Lösch-Marke und startet beim Anstrich ohne System (Review TEST-1 bis TEST-3)",
+        "modifier": null
+      },
+      {
+        "name": "behält, was jemand ihm gewählt hat — auch wenn die Fassade ihr System wechselt",
+        "modifier": null
+      },
+      {
+        "name": "ohne Fläche bleiben die Bereiche, wie sie sind; ein unberührter geht, ein bearbeiteter bleibt",
+        "modifier": null
+      },
+      {
+        "name": "übersetzt beim Sprachwechsel den vorbelegten Namen",
+        "modifier": null
+      },
+      {
+        "name": "das vorbelegte System gibt es im Katalog",
+        "modifier": null
+      },
+      {
+        "name": "der Bereich schreibt die Flächenpositionen seines Systems mit der gedämmten Untersicht aus, bis in die X83",
+        "modifier": null
+      },
+      {
+        "name": "die Fläche zählt zur Kennzahl ihres Systems, nicht zu der des Fassadensystems",
+        "modifier": null
+      },
+      {
+        "name": "eine Formel `untersichtGedaemmt` zählt die Fläche nur in ihrem Bereich; ist er gelöscht, dort, wo sie steht",
+        "modifier": null
+      },
+      {
+        "name": "eine Formel nur aus `untersichtGedaemmt` im System des gedämmten Bereichs ist dort keine Nullzeile (Review TEST-7)",
+        "modifier": null
+      },
+      {
+        "name": "ohne gedämmte Untersicht ist das LV dasselbe wie vorher",
+        "modifier": null
+      },
+      {
+        "name": "das Aufmaßblatt weist sie Bauteil für Bauteil nach, in der Farbe des Bereichs",
         "modifier": null
       }
     ]
