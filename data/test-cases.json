@@ -3326,6 +3326,17 @@
     ]
   },
   {
+    "file": "apps/web/e2e/ruhige-zeile.spec.ts",
+    "category": "E2E Tests (Playwright)",
+    "kind": "e2e (Playwright)",
+    "tests": [
+      {
+        "name": "Eine Zeile mit Menge von Hand bleibt in Kalkulation und LV so hoch wie die übrigen",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/e2e/schichten-durchstich.spec.ts",
     "category": "E2E Tests (Playwright)",
     "kind": "e2e (Playwright)",
@@ -11414,7 +11425,7 @@
     ]
   },
   {
-    "file": "apps/web/src/useGeometryVars.test.tsx",
+    "file": "apps/web/src/useMengensatz.test.tsx",
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
     "tests": [
@@ -11428,6 +11439,10 @@
       },
       {
         "name": "ohne Szene gibt es keine Lose, und mit ihr wird gemessen",
+        "modifier": null
+      },
+      {
+        "name": "der Nachweis mit Ansichten misst nicht neu, solange die Messung dieselbe bleibt",
         "modifier": null
       },
       {
@@ -12383,6 +12398,10 @@
       },
       {
         "name": "behält die Teilbereiche bei einer Projektänderung",
+        "modifier": null
+      },
+      {
+        "name": "zählt ein Fenster ohne Wirtswand in der Ansicht der nächsten gezählten Wand",
         "modifier": null
       }
     ]
@@ -15062,141 +15081,6 @@
     ]
   },
   {
-    "file": "apps/web/src/lose/losMengen.test.ts",
-    "category": "Web Unit Tests (Vitest)",
-    "kind": "unit (Vitest, Web)",
-    "tests": [
-      {
-        "name": "liefert nichts ohne Lose und nichts ohne Szene",
-        "modifier": null
-      },
-      {
-        "name": "teilt Fassade, Öffnungen und Laibung so, dass Σ Lose + ohne Los = Gesamt",
-        "modifier": null
-      },
-      {
-        "name": "zählt ein Fenster nur im Los seiner Wirtswand, auch gegen den eigenen Eintrag",
-        "modifier": null
-      },
-      {
-        "name": "misst eine Öffnung ohne Wirtswand und ohne Eintrag im Teil „ohne Los\"",
-        "modifier": null
-      },
-      {
-        "name": "meldet als ohne Los die Wand, nicht die Fenster, die ihr folgen",
-        "modifier": null
-      },
-      {
-        "name": "zählt ein Bauteil in zwei Kategorien einmal",
-        "modifier": null
-      },
-      {
-        "name": "misst die Gebäudegrößen je Teil, und Σ über die Teile ist das Ganze",
-        "modifier": null
-      },
-      {
-        "name": "reicht Geländehöhe, Sockel, Dach und WDVS-Wände an die Gebäudegrößen je Teil durch",
-        "modifier": null
-      },
-      {
-        "name": "führt den Rest „ohne Los\", wenn ihm Gebäudegrößen zufallen, auch ohne eigenes Bauteil",
-        "modifier": null
-      },
-      {
-        "name": "teilt Leitbereich-Rest und Nebenbereich so, dass Σ über die Teile = Gesamt",
-        "modifier": null
-      },
-      {
-        "name": "meldet unter VOB die Öffnungen, die eine Aussparung über zwei Lose bündelt",
-        "modifier": null
-      },
-      {
-        "name": "meldet nichts, wenn die Aussparung in einem Los liegt oder nichts verschmilzt (exakt)",
-        "modifier": null
-      },
-      {
-        "name": "misst Tür, Sockel und Balkon je Teil nur im eigenen Los",
-        "modifier": null
-      },
-      {
-        "name": "ein eigenes Sockel-Los unter der Wand eines Fassaden-Loses: Die Länge trägt das Fassaden-Los",
-        "modifier": null
-      },
-      {
-        "name": "Sockel-Bauteile ohne Los geben dem Rest nichts ab",
-        "modifier": null
-      },
-      {
-        "name": "eine Tür auf dem Sockel geht im Ganzen und in den Losen gleich ab",
-        "modifier": null
-      },
-      {
-        "name": "ohne Sockel-Bauteile trägt jedes Los seinen Teil am Umfang Erdgeschoss",
-        "modifier": null
-      },
-      {
-        "name": "zählt Vordach, Loggia und Säule je Los",
-        "modifier": null
-      },
-      {
-        "name": "misst die Untersicht der Laubengang-Platten je Los",
-        "modifier": null
-      },
-      {
-        "name": "misst die gedämmte Untersicht je Los, getrennt von der Untersicht der Laubengang-Platten",
-        "modifier": null
-      },
-      {
-        "name": "eine gedämmte Untersicht ohne Los steht unter „ohne Los\"; Lose und Rest ergeben das Ganze",
-        "modifier": null
-      },
-      {
-        "name": "gibt einem Dach kein Los, auch nicht „ohne Los\" — ein gespeicherter Eintrag wirkt nicht",
-        "modifier": null
-      },
-      {
-        "name": "nennt ein Dach mit Platzierung nicht unter den Bauteilen ohne Los",
-        "modifier": null
-      },
-      {
-        "name": "misst unter „ohne Los\" keine Dachfläche",
-        "modifier": null
-      },
-      {
-        "name": "behandelt ein nicht gezähltes Fenster, das zugleich Dach ist, wie ein nicht gezähltes Bauteil",
-        "modifier": null
-      },
-      {
-        "name": "führt keinen Teil „ohne Los\", wenn jedes Bauteil ein Los hat",
-        "modifier": null
-      },
-      {
-        "name": "das Ganze: die Öffnung steht beim Bereich ihrer Wand, keine Vorschau",
-        "modifier": null
-      },
-      {
-        "name": "ein Projekt von vorher: nichts wandert, die Vorschau nennt, was wandern würde",
-        "modifier": null
-      },
-      {
-        "name": "je Los: nur das Los der Wand trägt die Öffnung, Σ Lose = Ganzes",
-        "modifier": null
-      },
-      {
-        "name": "das Ganze: der Kasten zieht ab, was WAND-N-OBEN vor ihm misst",
-        "modifier": null
-      },
-      {
-        "name": "je Los: das Los des Fensters trägt Kasten und Abzug, Σ Lose = Ganzes für jeden Bereich",
-        "modifier": null
-      },
-      {
-        "name": "je Los: das LV teilt die Positionen aller Bereiche",
-        "modifier": null
-      }
-    ]
-  },
-  {
     "file": "apps/web/src/lose/losVerlauf.test.ts",
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
@@ -15467,7 +15351,7 @@
         "modifier": null
       },
       {
-        "name": "rechnet ohne Lose genau das LV von heute",
+        "name": "ohne Lose: keine Lose, keine Meldungen, das Gesamt-LV",
         "modifier": null
       },
       {
@@ -15644,6 +15528,141 @@
       },
       {
         "name": "ein anderes System an einem Teil steht nur im LV seines Loses — bis X83 und PDF",
+        "modifier": null
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/lose/mengenJeLos.test.ts",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "liefert nichts ohne Lose und nichts ohne Szene",
+        "modifier": null
+      },
+      {
+        "name": "teilt Fassade, Öffnungen und Laibung so, dass Σ Lose + ohne Los = Gesamt",
+        "modifier": null
+      },
+      {
+        "name": "zählt ein Fenster nur im Los seiner Wirtswand, auch gegen den eigenen Eintrag",
+        "modifier": null
+      },
+      {
+        "name": "misst eine Öffnung ohne Wirtswand und ohne Eintrag im Teil „ohne Los\"",
+        "modifier": null
+      },
+      {
+        "name": "meldet als ohne Los die Wand, nicht die Fenster, die ihr folgen",
+        "modifier": null
+      },
+      {
+        "name": "zählt ein Bauteil in zwei Kategorien einmal",
+        "modifier": null
+      },
+      {
+        "name": "misst die Gebäudegrößen je Teil, und Σ über die Teile ist das Ganze",
+        "modifier": null
+      },
+      {
+        "name": "reicht Geländehöhe, Sockel, Dach und WDVS-Wände an die Gebäudegrößen je Teil durch",
+        "modifier": null
+      },
+      {
+        "name": "führt den Rest „ohne Los\", wenn ihm Gebäudegrößen zufallen, auch ohne eigenes Bauteil",
+        "modifier": null
+      },
+      {
+        "name": "teilt Leitbereich-Rest und Nebenbereich so, dass Σ über die Teile = Gesamt",
+        "modifier": null
+      },
+      {
+        "name": "meldet unter VOB die Öffnungen, die eine Aussparung über zwei Lose bündelt",
+        "modifier": null
+      },
+      {
+        "name": "meldet nichts, wenn die Aussparung in einem Los liegt oder nichts verschmilzt (exakt)",
+        "modifier": null
+      },
+      {
+        "name": "misst Tür, Sockel und Balkon je Teil nur im eigenen Los",
+        "modifier": null
+      },
+      {
+        "name": "ein eigenes Sockel-Los unter der Wand eines Fassaden-Loses: Die Länge trägt das Fassaden-Los",
+        "modifier": null
+      },
+      {
+        "name": "Sockel-Bauteile ohne Los geben dem Rest nichts ab",
+        "modifier": null
+      },
+      {
+        "name": "eine Tür auf dem Sockel geht im Ganzen und in den Losen gleich ab",
+        "modifier": null
+      },
+      {
+        "name": "ohne Sockel-Bauteile trägt jedes Los seinen Teil am Umfang Erdgeschoss",
+        "modifier": null
+      },
+      {
+        "name": "zählt Vordach, Loggia und Säule je Los",
+        "modifier": null
+      },
+      {
+        "name": "misst die Untersicht der Laubengang-Platten je Los",
+        "modifier": null
+      },
+      {
+        "name": "misst die gedämmte Untersicht je Los, getrennt von der Untersicht der Laubengang-Platten",
+        "modifier": null
+      },
+      {
+        "name": "eine gedämmte Untersicht ohne Los steht unter „ohne Los\"; Lose und Rest ergeben das Ganze",
+        "modifier": null
+      },
+      {
+        "name": "gibt einem Dach kein Los, auch nicht „ohne Los\" — ein gespeicherter Eintrag wirkt nicht",
+        "modifier": null
+      },
+      {
+        "name": "nennt ein Dach mit Platzierung nicht unter den Bauteilen ohne Los",
+        "modifier": null
+      },
+      {
+        "name": "misst unter „ohne Los\" keine Dachfläche",
+        "modifier": null
+      },
+      {
+        "name": "behandelt ein nicht gezähltes Fenster, das zugleich Dach ist, wie ein nicht gezähltes Bauteil",
+        "modifier": null
+      },
+      {
+        "name": "führt keinen Teil „ohne Los\", wenn jedes Bauteil ein Los hat",
+        "modifier": null
+      },
+      {
+        "name": "das Ganze: die Öffnung steht beim Bereich ihrer Wand, keine Vorschau",
+        "modifier": null
+      },
+      {
+        "name": "ein Projekt von vorher: nichts wandert, die Vorschau nennt, was wandern würde",
+        "modifier": null
+      },
+      {
+        "name": "je Los: nur das Los der Wand trägt die Öffnung, Σ Lose = Ganzes",
+        "modifier": null
+      },
+      {
+        "name": "das Ganze: der Kasten zieht ab, was WAND-N-OBEN vor ihm misst",
+        "modifier": null
+      },
+      {
+        "name": "je Los: das Los des Fensters trägt Kasten und Abzug, Σ Lose = Ganzes für jeden Bereich",
+        "modifier": null
+      },
+      {
+        "name": "je Los: das LV teilt die Positionen aller Bereiche",
         "modifier": null
       }
     ]
@@ -23927,6 +23946,10 @@
         "modifier": null
       },
       {
+        "name": "marktüblich verdichtet das LV nach den Namen des Katalogs",
+        "modifier": null
+      },
+      {
         "name": "ohne geladenes Modell gibt es keine Teile: Gesamt-LV, aber kein Los-LV",
         "modifier": null
       },
@@ -24016,6 +24039,10 @@
       },
       {
         "name": "eine Zulage, deren Formel über die Lose nicht das Ganze ergibt, fällt wie ihre Bezugsposition aus den Losen",
+        "modifier": null
+      },
+      {
+        "name": "eine Zulage mit negativem Teil fällt wie ihre Bezugsposition aus den Losen",
         "modifier": null
       },
       {
@@ -25000,6 +25027,74 @@
       },
       {
         "name": "unter VOB meldet er die Aussparung, die über die Losgrenze verschmilzt",
+        "modifier": null
+      },
+      {
+        "name": "für jede geteilte Position: Σ Teile + Rest = Ganzes; eine nicht geteilte nennt ihren Grund",
+        "modifier": null
+      },
+      {
+        "name": "das LV trägt je Los, was die Teilung jedem Teil gibt",
+        "modifier": null
+      },
+      {
+        "name": "eine Menge von Hand im Ganzen: das LV teilt nicht, „Systeme\" zeigt den Anteil je Los weiter",
+        "modifier": null
+      },
+      {
+        "name": "die Zeilen eines Systems je Los: Σ Teile + Rest = Menge im Bereich, wie das LV je Los",
+        "modifier": null
+      },
+      {
+        "name": "Falsifikation: gehen die Teile nicht auf, ist die Position nicht geteilt (abweichung)",
+        "modifier": null
+      },
+      {
+        "name": "Falsifikation: fehlt einem Teil ein Stück der Riegellage, ist es kein Rest (abweichung)",
+        "modifier": null
+      },
+      {
+        "name": "ohne Szene gibt es keinen Nachweis und kein Los einer Zeichnung",
+        "modifier": null
+      },
+      {
+        "name": "der Nachweis rechnet mit den Größen des Mengensatzes; der Riegel über 0,30 m steht als Abzug darin",
+        "modifier": null
+      },
+      {
+        "name": "die Ansichten je Öffnung ändern keine Menge, sie verorten die Zeilen",
+        "modifier": null
+      },
+      {
+        "name": "Brutto und Netto der Kennwerte sind Größen der exakten Messung, auch unter VOB",
+        "modifier": null
+      },
+      {
+        "name": "die Aussparungen stehen nur unter VOB im Nachweis, dieselben wie in der Öffnungsliste",
+        "modifier": null
+      },
+      {
+        "name": "je Los derselbe Nachweis: die Größen jedes Teils, seine Bauteile und unter VOB seine exakten Größen",
+        "modifier": null
+      },
+      {
+        "name": "das Los einer Zeichnung: das ihrer Wand",
+        "modifier": null
+      },
+      {
+        "name": "wer zweimal fragt, bekommt denselben Nachweis; mit Ansichten misst ein neuer Stand nur neu, wenn sich die Messung ändert",
+        "modifier": null
+      },
+      {
+        "name": "je Los: der Nachweis hält mit der Messung der Lose, mit und ohne Ansichten",
+        "modifier": null
+      },
+      {
+        "name": "trägt die Positionen des Mengensatzes, ohne Lose wie das LV der Ausgabe",
+        "modifier": null
+      },
+      {
+        "name": "ohne Größen die Handpositionen, ihr Langtext nach der Ausschreibungsart",
         "modifier": null
       },
       {
