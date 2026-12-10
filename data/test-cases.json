@@ -1800,6 +1800,26 @@
       {
         "name": "Von innen entsteht nichts — Band, Polygon und Messen nennen die fehlende Außenfläche (#827)",
         "modifier": null
+      },
+      {
+        "name": "Umrandung auf gleiche Öffnungen übertragen — erst die Seite, dann das ganze Gebäude, ein Schritt für Rückgängig, bis GAEB und PDF (#844)",
+        "modifier": null
+      },
+      {
+        "name": "Waagerechtes Band umlaufend — in derselben Höhe auf jede Wandseite, ein Schritt für Rückgängig, bis GAEB und PDF (#844)",
+        "modifier": null
+      },
+      {
+        "name": "Vertikales Band als Reihe — Kopien im Achsabstand bis zum Wandende, von unten bis oben, bis GAEB und PDF (#844)",
+        "modifier": null
+      },
+      {
+        "name": "Überdecken sich zwei gezeichnete Bänder, zählt die gemeinsame Fläche einmal — bis GAEB und PDF (#844)",
+        "modifier": null
+      },
+      {
+        "name": "Überdeckt ein Band das Band eines anderen Bereichs, trägt der früher gezeichnete die gemeinsame Fläche — je Bereich in der Leiste (#844)",
+        "modifier": null
       }
     ]
   },
@@ -4022,6 +4042,10 @@
         "modifier": null
       },
       {
+        "name": "Ziel-Leiste: zwei schnelle Klicks während der Rechnung, der letzte gilt",
+        "modifier": null
+      },
+      {
         "name": "Nicht mitzählen eines Typs: die übrigen Wände gehen bis ins GAEB X83",
         "modifier": null
       },
@@ -5068,6 +5092,10 @@
         "modifier": null
       },
       {
+        "name": "zählt live nur, was frei bleibt — über einer früher gezeichneten Fläche gewinnt der Zug nichts",
+        "modifier": null
+      },
+      {
         "name": "gleitet an der Kante entlang, statt an der letzten Stelle zu kleben",
         "modifier": null
       },
@@ -5349,6 +5377,14 @@
       },
       {
         "name": "hält ein Polygon mit umgekehrter Punktfolge am Wandanfang, statt es hinauszuschieben",
+        "modifier": null
+      },
+      {
+        "name": "nimmt aus der Gruppe nur die Teile derselben Wandseite — dort stehen Griffe und Maße",
+        "modifier": null
+      },
+      {
+        "name": "lässt der Umrandung alle vier Teile und einer Fläche ohne Gruppe sich selbst",
         "modifier": null
       }
     ]
@@ -6451,6 +6487,14 @@
       },
       {
         "name": "Umrandung zeichnen und ablegen: Laibung ergibt außen, Innenseite nichts",
+        "modifier": null
+      },
+      {
+        "name": "geht vorwärts durch alle Stufen und von der letzten zur ersten",
+        "modifier": null
+      },
+      {
+        "name": "geht zurück von der ersten zur letzten",
         "modifier": null
       }
     ]
@@ -9176,6 +9220,169 @@
     ]
   },
   {
+    "file": "apps/web/src/mehrfach.test.ts",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "überträgt eine Umrandung auf die Öffnungen gleichen Maßes dieser Seite",
+        "modifier": null
+      },
+      {
+        "name": "nimmt mit dem ganzen Gebäude auch die gleiche Öffnung der Rückseite, auf deren Außenseite",
+        "modifier": null
+      },
+      {
+        "name": "wählt nach Typname",
+        "modifier": null
+      },
+      {
+        "name": "legt die Umrandung bei „alle Öffnungen“ mit derselben Dicke um die andersgroße Öffnung",
+        "modifier": null
+      },
+      {
+        "name": "überspringt eine Öffnung, die schon eine Umrandung hat — kein m² doppelt",
+        "modifier": null
+      },
+      {
+        "name": "lässt sich von einer Lisene neben dem Fenster nicht aufhalten",
+        "modifier": null
+      },
+      {
+        "name": "nimmt mit „diese Seite“ das gleiche Fenster der Seitenwand nicht, mit dem ganzen Gebäude schon",
+        "modifier": null
+      },
+      {
+        "name": "nimmt als gleiches Maß bis 2 cm Abweichung, in Breite und Höhe",
+        "modifier": null
+      },
+      {
+        "name": "überspringt, was nicht ganz auf Bauteilen läge",
+        "modifier": null
+      },
+      {
+        "name": "zählt eine Kopie als belegt, die eine eben angelegte überdeckte",
+        "modifier": null
+      },
+      {
+        "name": "findet ohne Typnamen an der Öffnung keinen gleichen Typ",
+        "modifier": null
+      },
+      {
+        "name": "nimmt bei zwei Öffnungen unter der Fläche die mit der näheren Mitte als Bezug",
+        "modifier": null
+      },
+      {
+        "name": "hat ohne Öffnung in der Ebene der Fläche keinen Bezug",
+        "modifier": null
+      },
+      {
+        "name": "legt das waagerechte Band in derselben Höhe auf die Gegenseite, über ihre ganze Bauteilkette",
+        "modifier": null
+      },
+      {
+        "name": "überspringt eine Seite, an der das Band über die Wand hinausragte",
+        "modifier": null
+      },
+      {
+        "name": "setzt aus, wo der Ring schon liegt — er verdoppelt sich nicht",
+        "modifier": null
+      },
+      {
+        "name": "läuft über jede fremde Zeichnung hinweg, auch über ein waagerechtes Band in seiner Höhe — die Überdeckung rechnet der Kern",
+        "modifier": null
+      },
+      {
+        "name": "nimmt Bauteile derselben Wand als eine Seite, auch wenn sie ein paar Millimeter versetzt stehen",
+        "modifier": null
+      },
+      {
+        "name": "überbrückt eine schmale Lücke zwischen zwei Wandstücken",
+        "modifier": null
+      },
+      {
+        "name": "legt einen Rest unter dem Mindestmaß nicht an",
+        "modifier": null
+      },
+      {
+        "name": "nimmt nur die Bauteile der Quelle",
+        "modifier": null
+      },
+      {
+        "name": "füllt auch die eigene Seite neben dem Band",
+        "modifier": null
+      },
+      {
+        "name": "teilt sich an Öffnungen in Bandhöhe, schmale Lücken überbrückt es",
+        "modifier": null
+      },
+      {
+        "name": "legt eine Anzahl Kopien im Achsabstand nach rechts, von außen gesehen",
+        "modifier": null
+      },
+      {
+        "name": "geht bis zum Wandende, nach links wie nach rechts",
+        "modifier": null
+      },
+      {
+        "name": "hört bis zum Wandende an einer Lücke in der Wand auf; mit Anzahl überspringt sie die Lücke und zählt sie",
+        "modifier": null
+      },
+      {
+        "name": "schneidet auch nach links am Wandanfang ab",
+        "modifier": null
+      },
+      {
+        "name": "zählt, was neben der Wand läge",
+        "modifier": null
+      },
+      {
+        "name": "legt jede Kopie als ganzes Band an, auch über anderen Zeichnungen — die Überdeckung rechnet der Kern",
+        "modifier": null
+      },
+      {
+        "name": "schneidet die letzte Kopie am Wandende ab, statt sie fallen zu lassen",
+        "modifier": null
+      },
+      {
+        "name": "legt unter dem Mindestmaß als Achsabstand nichts an",
+        "modifier": null
+      },
+      {
+        "name": "sagt, wenn die Reihe bei der Höchstzahl endet statt am Wandende oder bei der Anzahl",
+        "modifier": null
+      },
+      {
+        "name": "nimmt als Eingabe nur einen Achsabstand ab dem Mindestmaß und eine ganze Anzahl ab 1",
+        "modifier": null
+      },
+      {
+        "name": "geht je Kopie von unten bis oben über die Wand an ihrer Stelle, gleich wie hoch das Band ist",
+        "modifier": null
+      },
+      {
+        "name": "rechnet die neuen m² ohne das, was eine schon gezeichnete Fläche deckt",
+        "modifier": null
+      },
+      {
+        "name": "legt eine Kopie nicht an, die nichts trüge, und zählt sie als belegt",
+        "modifier": null
+      },
+      {
+        "name": "legt eine Kopie auch unter einer fremden Zeichnung an — nur unter derselben Art ist sie belegt",
+        "modifier": null
+      },
+      {
+        "name": "legt den Ring auch unter einem anderen waagerechten Band in seiner Höhe an",
+        "modifier": null
+      },
+      {
+        "name": "gibt jeder Umrandung eine eigene Gruppe und nimmt das Band mit seinen Abschnitten in einen Ring",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/src/mengenfarbe.test.ts",
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
@@ -9685,6 +9892,14 @@
       },
       {
         "name": "rechnet nach einer Handkorrektur mit der neuen Szene, nicht mit dem Stand davor",
+        "modifier": null
+      },
+      {
+        "name": "nennt die Dreiecke eines Bauteils aufsteigend, ein unbekanntes hat keine",
+        "modifier": null
+      },
+      {
+        "name": "bildet den Index einmal je Dreiecksnetz, auch für abgeleitete Szenen",
         "modifier": null
       }
     ]
@@ -13982,6 +14197,25 @@
     ]
   },
   {
+    "file": "apps/web/src/ifcViewer/useWirksameSzene.test.tsx",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "baut die Szene nicht neu, solange die Brüstungen dieselben sind",
+        "modifier": null
+      },
+      {
+        "name": "folgt einer anderen Brüstungsliste, auch gleich lang oder mit gleicher Ziffernfolge",
+        "modifier": null
+      },
+      {
+        "name": "folgt der Hand-Ablage, die an derselben Wand vorgeht",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/src/ifcViewer/useZielLeiste.test.tsx",
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
@@ -13996,6 +14230,18 @@
       },
       {
         "name": "ein Untersicht-Ziel legt je Bauteil; „Nicht mitzählen\" an ganzen Typen nimmt die Untersicht heraus, ohne die Typregel zu rufen (Review UI-5)",
+        "modifier": null
+      },
+      {
+        "name": "zeigt die Wahl am Knopf, solange Mengen und Färbung noch rechnen",
+        "modifier": null
+      },
+      {
+        "name": "ein zweiter Klick während des Übergangs wartet und gilt danach auf dem neuen Stand",
+        "modifier": null
+      },
+      {
+        "name": "die vorgemerkte Wahl gilt nur für die Auswahl, an der geklickt wurde",
         "modifier": null
       }
     ]
@@ -16704,6 +16950,10 @@
       },
       {
         "name": "weist ein gezeichnetes Band nach — beim Empfänger positiv, beim Quell-Bereich als Abzug",
+        "modifier": null
+      },
+      {
+        "name": "weist eine überdeckte Zeichnung mit dem Abzug in Maßkette und Text aus, die frühere unverändert",
         "modifier": null
       },
       {
@@ -22350,6 +22600,22 @@
       {
         "name": "schneidet nur, was in der übergebenen Maske steht (die 50-cm-Regel hat schon genommen)",
         "modifier": null
+      },
+      {
+        "name": "liefert für dieselbe Bauteilmenge am selben Modell dasselbe Ergebnis, ohne neu zu rastern",
+        "modifier": null
+      },
+      {
+        "name": "rechnet neu für eine andere Menge und für ein anderes Modell",
+        "modifier": null
+      },
+      {
+        "name": "merkt höchstens 8 Mengen je Modell und lässt die zuletzt gefragte stehen",
+        "modifier": null
+      },
+      {
+        "name": "trennt Mengen nach ihrer Reihenfolge, aber nicht nach der Ziffernfolge",
+        "modifier": null
       }
     ]
   },
@@ -23225,6 +23491,14 @@
       },
       {
         "name": "die Teile einer Umrandung bleiben zusammen: liegen sie in verschiedenen Losen, bleiben alle im Ausgang",
+        "modifier": null
+      },
+      {
+        "name": "der Ring eines umlaufenden Bandes folgt je Abschnitt seinem Los: je Los ein Ring, kein m² geht verloren",
+        "modifier": null
+      },
+      {
+        "name": "ein Ring im Ausgang selbst zerfällt ebenso; ganz in einem Los bleibt er, wie er ist",
         "modifier": null
       },
       {
@@ -28853,6 +29127,73 @@
     ]
   },
   {
+    "file": "packages/core/test/ueberdeckung.test.ts",
+    "category": "Core Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Core)",
+    "tests": [
+      {
+        "name": "zieht ab, was ein anderes Polygon deckt",
+        "modifier": null
+      },
+      {
+        "name": "zählt, was zwei Polygone gemeinsam decken, einmal",
+        "modifier": null
+      },
+      {
+        "name": "rechnet schräge Kanten genau",
+        "modifier": null
+      },
+      {
+        "name": "lässt eine Fläche ohne Überdeckung, wie sie ist — auch ein L",
+        "modifier": null
+      },
+      {
+        "name": "lässt die gemeinsame Fläche bei der früher gezeichneten",
+        "modifier": null
+      },
+      {
+        "name": "gilt über Bereiche hinweg, und eine Fläche ohne Zeitstempel ist die frühere",
+        "modifier": null
+      },
+      {
+        "name": "trennt Flächen vor verschiedenen Wänden",
+        "modifier": null
+      },
+      {
+        "name": "nennt eine Überdeckung erst ab 0,005 m², und eine Fläche, die sichtbar weniger trägt, trägt nichts",
+        "modifier": null
+      },
+      {
+        "name": "gilt bis 10 cm Abstand, gleich wie herum die Fläche läuft — ein Versprung ist eine andere Ebene",
+        "modifier": null
+      },
+      {
+        "name": "nimmt einen Knick von 7° noch als eine Ebene, einen von 10° nicht mehr",
+        "modifier": null
+      },
+      {
+        "name": "nimmt heraus, was abgedeckt ist, und teilt dabei",
+        "modifier": null
+      },
+      {
+        "name": "zieht der Quelle nur ab, was sichtbar ist — kein m² doppelt",
+        "modifier": null
+      },
+      {
+        "name": "rechnet auch in einem eigenen Bereich, was man sieht",
+        "modifier": null
+      },
+      {
+        "name": "zählt im eigenen Bereich nicht, was ein früheres Band eines anderen Bereichs trägt — LV wie Leiste",
+        "modifier": null
+      },
+      {
+        "name": "summiert sich zur Fläche der Vereinigung, gleich in welcher Reihenfolge — so zieht eine Zone Überdecktes einmal ab",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "packages/core/test/umrissRest.test.ts",
     "category": "Core Unit Tests (Vitest)",
     "kind": "unit (Vitest, Core)",
@@ -29919,6 +30260,14 @@
       },
       {
         "name": "Riegel bekommen Länge und Fläche; ohne Änderung kommt dasselbe Objekt zurück",
+        "modifier": null
+      },
+      {
+        "name": "die Sockelzone zieht zwei sich überdeckende Zeichnungen in ihrem Band einmal ab",
+        "modifier": null
+      },
+      {
+        "name": "der Brandwandstreifen zieht zwei sich überdeckende Zeichnungen in seiner Breite einmal ab",
         "modifier": null
       },
       {
