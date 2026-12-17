@@ -1246,6 +1246,26 @@
         "modifier": null
       },
       {
+        "name": "Riegellage per Drag & Drop: Esc ohne Spur, getippte Kote, 0,20 m bis GAEB (#862)",
+        "modifier": null
+      },
+      {
+        "name": "Riegellage per Drag & Drop loslassen: 0,20 m an der Geschossdecke eingerastet, mit Alt nicht (#862)",
+        "modifier": null
+      },
+      {
+        "name": "Riegel bearbeiten: Pfeiltasten, Entf auf dem letzten Riegel, Strg+Z bis ins LV (#861)",
+        "modifier": null
+      },
+      {
+        "name": "Ablegen mit Maßen: Achsabstand zur Lage darunter, Leertaste, senkrechter Riegel per Drag & Drop (#862)",
+        "modifier": null
+      },
+      {
+        "name": "Riegel bearbeiten: Leertaste, Tippen am Griff, Felder am senkrechten Riegel (#861)",
+        "modifier": null
+      },
+      {
         "name": "Kragplatte im Riegelverlauf: Frage am Ortbeton-Balkon, feuerwiderstandsfähig kürzt die Länge bis GAEB (#850)",
         "modifier": null
       },
@@ -1653,6 +1673,14 @@
       },
       {
         "name": "Zeile der Liste wählt die Fuge im Modell und zeigt ihr Ziel im LV (#855)",
+        "modifier": null
+      },
+      {
+        "name": "Fuge per Drag & Drop: Feldfuge senkrecht über die Bekleidung bis GAEB, Innenfuge nur an der Innenecke (#862)",
+        "modifier": null
+      },
+      {
+        "name": "Innenfuge per Drag & Drop an der Innenecke: Höhe der Ecke, Länge im Panel = GAEB (#862)",
         "modifier": null
       }
     ]
@@ -11784,6 +11812,10 @@
         "modifier": null
       },
       {
+        "name": "verbraucht einen Schritt über zwei Bereiche, wenn einer davon seither anderswo geändert wurde",
+        "modifier": null
+      },
+      {
         "name": "liefert nichts, wenn kein Schritt mehr etwas ändert",
         "modifier": null
       },
@@ -12011,6 +12043,37 @@
     ]
   },
   {
+    "file": "apps/web/src/brandschutz/brandschutzVerlauf.test.ts",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "Löschen des letzten Riegels: Strg+Z bringt Zone und Formel zurück, noch einmal entfernt es den ersten",
+        "modifier": null
+      },
+      {
+        "name": "was seither anderswo geändert wurde, bleibt",
+        "modifier": null
+      },
+      {
+        "name": "ein Schritt, dessen Zone seither weitere Riegel bekam, ist ganz verbraucht — nicht nur die Formel geht zurück",
+        "modifier": null
+      },
+      {
+        "name": "jeder Messwert der Nachführung lässt den Schritt stehen",
+        "modifier": null
+      },
+      {
+        "name": "eine Hand-Eingabe an der Position gehört zum Schritt und kommt mit Strg+Z zurück",
+        "modifier": null
+      },
+      {
+        "name": "eine Fuge ist ein Schritt: Strg+Z nimmt Linie und Detailwahl, Strg+Y bringt beide wieder",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/src/brandschutz/fugenLinie.test.ts",
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
@@ -12098,6 +12161,26 @@
       {
         "name": "beim Zeichnen trägt der eingerastete Punkt das Bauteil, auf dem er landet",
         "modifier": null
+      },
+      {
+        "name": "versetzt um Wandachse und Höhe, beide Enden gleich, die Normale bleibt",
+        "modifier": null
+      },
+      {
+        "name": "folgt einer schrägen Wandachse und versetzt ohne Achse nur in der Höhe",
+        "modifier": null
+      },
+      {
+        "name": "nimmt die nächste Innenecke in Reichweite, auf deren Höhe der Zeiger liegt",
+        "modifier": null
+      },
+      {
+        "name": "keine außer Reichweite und keine über ihrer Höhe",
+        "modifier": null
+      },
+      {
+        "name": "von zwei Ecken in Reichweite die nähere, nicht die erste oder letzte der Liste",
+        "modifier": null
       }
     ]
   },
@@ -12128,6 +12211,26 @@
       },
       {
         "name": "wählt zuerst die erste Linie, dann reihum die nächste derselben Fuge",
+        "modifier": null
+      },
+      {
+        "name": "erkennt eine deckungsgleiche Linie gleicher Art, auch umgekehrt gezeichnet und um Millimeter versetzt",
+        "modifier": null
+      },
+      {
+        "name": "vergleicht in der Wandebene: auf der Bekleidung gespeichert, an der Wand gezeigt, ist dieselbe Fuge",
+        "modifier": null
+      },
+      {
+        "name": "nur ein gemeinsames Ende ist keine Doppelung — in keiner Richtung",
+        "modifier": null
+      },
+      {
+        "name": "eine andere Linie, eine andere Art oder eine andere Bezeichnung ist keine Doppelung",
+        "modifier": null
+      },
+      {
+        "name": "die Innenfuge derselben Ecke ist dieselbe, auch von der anderen Wand aus gezogen",
         "modifier": null
       }
     ]
@@ -12191,6 +12294,25 @@
     ]
   },
   {
+    "file": "apps/web/src/brandschutz/wandseite.test.ts",
+    "category": "Web Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Web)",
+    "tests": [
+      {
+        "name": "bis zur Tiefe davor oder dahinter, in dieselbe Richtung",
+        "modifier": null
+      },
+      {
+        "name": "die Rückseite derselben dünnen Wand nicht — eine Öffnung aber von beiden Seiten",
+        "modifier": null
+      },
+      {
+        "name": "ohne Richtung zählt nur die Tiefe",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "apps/web/src/brandschutz/components/BrandwandPanel.test.tsx",
     "category": "Web Unit Tests (Vitest)",
     "kind": "unit (Vitest, Web)",
@@ -12232,6 +12354,14 @@
       },
       {
         "name": "zeigt das Ziel im LV nur an der gewählten Fuge",
+        "modifier": null
+      },
+      {
+        "name": "zeigt bei mehreren Linien jede einzeln, wählt sie und löscht nur sie",
+        "modifier": null
+      },
+      {
+        "name": "markiert keine Linie einer Art, die nicht gewählt ist — auch nicht die mit derselben Nummer",
         "modifier": null
       }
     ]
@@ -12714,6 +12844,10 @@
       },
       {
         "name": "setzt an einer Kote „+\" vor alles, was gerundet kein Minus trägt",
+        "modifier": null
+      },
+      {
+        "name": "zeigt die dritte Stelle nur, wo das Maß über der Grenze zweistellig wie sie läse",
         "modifier": null
       }
     ]
@@ -26827,6 +26961,73 @@
     ]
   },
   {
+    "file": "packages/core/test/riegelFang.test.ts",
+    "category": "Core Unit Tests (Vitest)",
+    "kind": "unit (Vitest, Core)",
+    "tests": [
+      {
+        "name": "rastet an der Geschossdecke in Reichweite",
+        "modifier": null
+      },
+      {
+        "name": "genau an der Reichweite rastet sie noch, einen Zentimeter weiter nicht; von zwei Decken gewinnt die nähere",
+        "modifier": null
+      },
+      {
+        "name": "fängt keinen Regelwert: zwischen den Decken bleibt die Lage, wo man sie loslässt",
+        "modifier": null
+      },
+      {
+        "name": "misst zum nächsten Sturz darunter und markiert mehr als 0,50 m",
+        "modifier": null
+      },
+      {
+        "name": "auf dem Sturz ist der Abstand 0, ein Sturz über der Unterkante zählt nicht",
+        "modifier": null
+      },
+      {
+        "name": "misst über eine Geschossdecke hinweg, wie V3 die Lage als Schutz des Sturzes wertet",
+        "modifier": null
+      },
+      {
+        "name": "warnt wie V4 schon knapp über der Grenze: 0,504 m ist zu weit",
+        "modifier": null
+      },
+      {
+        "name": "dieselbe Grenze wie V4: was am Bild markiert ist, meldet die Prüfung",
+        "modifier": null
+      },
+      {
+        "name": "rechnet ungerundet wie V17 und V13: knapp darüber ist darüber, genau darauf nicht",
+        "modifier": null
+      },
+      {
+        "name": "gilt nur dem Paar darunter: Lage 3 auf 9 m liegt 6 m über Lage 2, auch wenn Lage 4 erst 11 m darüber folgt",
+        "modifier": null
+      },
+      {
+        "name": "nicht das V2 bis zur Oberkante der Fassade, das nur die oberste Lage nennt",
+        "modifier": null
+      },
+      {
+        "name": "Sturz: nur bei EPS über 100 mm an einer Öffnung ab Riegel Nr. 3 — wie V3",
+        "modifier": null
+      },
+      {
+        "name": "Sturz: ohne Riegel Nr. 3 keine Pflicht; eine Empfehlung oder ein Riegel der Variante c ist kein Nr. 3",
+        "modifier": null
+      },
+      {
+        "name": "Dach: Rand nur an der Antwort „brennbar\" und wo keine Lage die Kante deckt",
+        "modifier": null
+      },
+      {
+        "name": "Dach: ein anderer Anschluss zählt nicht für das Hauptdach",
+        "modifier": null
+      }
+    ]
+  },
+  {
     "file": "packages/core/test/riegelLinienzug.test.ts",
     "category": "Core Unit Tests (Vitest)",
     "kind": "unit (Vitest, Core)",
@@ -27471,6 +27672,14 @@
       },
       {
         "name": "eine Empfehlung ist kein Riegel Nr. 3",
+        "modifier": null
+      },
+      {
+        "name": "Pflichtlagen von unten: ohne Variante c, Abschluss, Empfehlung und Band in der Sockelzone",
+        "modifier": null
+      },
+      {
+        "name": "Abschlussriegel als Nr. 3 für den Sturzschutz, wo V19 ihn gelten lässt",
         "modifier": null
       }
     ]
