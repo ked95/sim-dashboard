@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/test-cases.json data/history.json
+          git add data/test-cases.json data/history.json data/dependencies.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

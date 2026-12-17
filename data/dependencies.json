@@ -1,0 +1,359 @@
+{
+  "appVersion": "0.4.324",
+  "platform": [
+    {
+      "name": "Node.js",
+      "version": "22",
+      "source": "Dockerfile"
+    },
+    {
+      "name": "PostgreSQL",
+      "version": "16",
+      "source": "docker-compose.yml"
+    },
+    {
+      "name": "Keycloak (local dev IdP)",
+      "version": "26.0",
+      "source": "docker-compose.yml"
+    }
+  ],
+  "key": [
+    {
+      "name": "typescript",
+      "range": "^5.6.3",
+      "version": "5.9.3",
+      "workspace": "(root)"
+    },
+    {
+      "name": "prisma",
+      "range": "^7.10.1",
+      "version": "7.10.1",
+      "workspace": "apps/api"
+    },
+    {
+      "name": "@prisma/client",
+      "range": "^7.10.1",
+      "version": "7.10.1",
+      "workspace": "apps/api"
+    },
+    {
+      "name": "fastify",
+      "range": "^5.1.0",
+      "version": "5.12.8",
+      "workspace": "apps/api"
+    },
+    {
+      "name": "react",
+      "range": "^19.3.1",
+      "version": "19.3.1",
+      "workspace": "apps/web"
+    },
+    {
+      "name": "vite",
+      "range": "^8.4.1",
+      "version": "8.4.1",
+      "workspace": "apps/web"
+    },
+    {
+      "name": "vitest",
+      "range": "^5.1.2",
+      "version": "5.1.2",
+      "workspace": "(root)"
+    },
+    {
+      "name": "@playwright/test",
+      "range": "^1.65.1",
+      "version": "1.65.2",
+      "workspace": "apps/web"
+    },
+    {
+      "name": "three",
+      "range": "^0.184.0",
+      "version": "0.184.0",
+      "workspace": "apps/web"
+    },
+    {
+      "name": "eslint",
+      "range": "^10.10.0",
+      "version": "10.16.0",
+      "workspace": "(root)"
+    }
+  ],
+  "packages": [
+    {
+      "workspace": "(root)",
+      "name": "sto-sim",
+      "dependencies": [],
+      "devDependencies": [
+        {
+          "name": "@typescript-eslint/parser",
+          "range": "^8.70.0",
+          "version": "8.74.0"
+        },
+        {
+          "name": "eslint",
+          "range": "^10.10.0",
+          "version": "10.16.0"
+        },
+        {
+          "name": "eslint-plugin-react-hooks",
+          "range": "^7.1.1",
+          "version": "7.1.1"
+        },
+        {
+          "name": "pdf-lib",
+          "range": "^1.17.1",
+          "version": "1.17.1"
+        },
+        {
+          "name": "typescript",
+          "range": "^5.6.3",
+          "version": "5.9.3"
+        },
+        {
+          "name": "vitest",
+          "range": "^5.1.2",
+          "version": "5.1.2"
+        }
+      ]
+    },
+    {
+      "workspace": "apps/api",
+      "name": "@mto/api",
+      "dependencies": [
+        {
+          "name": "@azure/storage-blob",
+          "range": "^12.33.0",
+          "version": "12.34.0"
+        },
+        {
+          "name": "@fastify/cors",
+          "range": "^11.4.3",
+          "version": "11.4.3"
+        },
+        {
+          "name": "@fastify/multipart",
+          "range": "^10.1.9",
+          "version": "10.1.9"
+        },
+        {
+          "name": "@fastify/static",
+          "range": "^11.0.0",
+          "version": "11.0.0"
+        },
+        {
+          "name": "@prisma/adapter-pg",
+          "range": "^7.10.1",
+          "version": "7.10.1"
+        },
+        {
+          "name": "@prisma/client",
+          "range": "^7.10.1",
+          "version": "7.10.1"
+        },
+        {
+          "name": "fastify",
+          "range": "^5.1.0",
+          "version": "5.12.8"
+        },
+        {
+          "name": "jose",
+          "range": "^6.2.4",
+          "version": "6.2.19"
+        },
+        {
+          "name": "jsonwebtoken",
+          "range": "^9.0.3",
+          "version": "9.0.3"
+        }
+      ],
+      "devDependencies": [
+        {
+          "name": "@types/jsonwebtoken",
+          "range": "^9.0.10",
+          "version": "9.0.10"
+        },
+        {
+          "name": "@types/node",
+          "range": "^22.20.1",
+          "version": "22.20.7"
+        },
+        {
+          "name": "dotenv",
+          "range": "^18.0.10",
+          "version": "18.0.10"
+        },
+        {
+          "name": "prisma",
+          "range": "^7.10.1",
+          "version": "7.10.1"
+        },
+        {
+          "name": "tsx",
+          "range": "^4.19.2",
+          "version": "4.23.15"
+        }
+      ]
+    },
+    {
+      "workspace": "apps/web",
+      "name": "@mto/web",
+      "dependencies": [
+        {
+          "name": "@pdf-lib/fontkit",
+          "range": "^1.1.1",
+          "version": "1.1.1"
+        },
+        {
+          "name": "@react-three/drei",
+          "range": "^10.7.9",
+          "version": "10.7.9"
+        },
+        {
+          "name": "@react-three/fiber",
+          "range": "^9.8.2",
+          "version": "9.8.2"
+        },
+        {
+          "name": "exceljs",
+          "range": "^4.4.0",
+          "version": "4.4.0"
+        },
+        {
+          "name": "i18next",
+          "range": "^27.2.10",
+          "version": "27.2.10"
+        },
+        {
+          "name": "jspdf",
+          "range": "^4.2.1",
+          "version": "4.2.1"
+        },
+        {
+          "name": "jszip",
+          "range": "^3.10.1",
+          "version": "3.10.2"
+        },
+        {
+          "name": "konva",
+          "range": "^9.3.16",
+          "version": "9.3.22"
+        },
+        {
+          "name": "oidc-client-ts",
+          "range": "^3.5.0",
+          "version": "3.5.0"
+        },
+        {
+          "name": "pdf-lib",
+          "range": "^1.17.1",
+          "version": "1.17.1"
+        },
+        {
+          "name": "pdfjs-dist",
+          "range": "^4.7.76",
+          "version": "4.10.38"
+        },
+        {
+          "name": "react",
+          "range": "^19.3.1",
+          "version": "19.3.1"
+        },
+        {
+          "name": "react-dom",
+          "range": "^19.3.1",
+          "version": "19.3.1"
+        },
+        {
+          "name": "react-i18next",
+          "range": "^18.0.3",
+          "version": "18.0.3"
+        },
+        {
+          "name": "react-konva",
+          "range": "^19.3.2",
+          "version": "19.3.2"
+        },
+        {
+          "name": "react-router-dom",
+          "range": "^6.30.4",
+          "version": "6.30.6"
+        },
+        {
+          "name": "three",
+          "range": "^0.184.0",
+          "version": "0.184.0"
+        },
+        {
+          "name": "three-mesh-bvh",
+          "range": "^0.7.8",
+          "version": "0.7.8"
+        },
+        {
+          "name": "web-ifc",
+          "range": "^0.0.77",
+          "version": "0.0.77"
+        }
+      ],
+      "devDependencies": [
+        {
+          "name": "@playwright/test",
+          "range": "^1.65.1",
+          "version": "1.65.2"
+        },
+        {
+          "name": "@testing-library/dom",
+          "range": "^10.4.1",
+          "version": "10.4.2"
+        },
+        {
+          "name": "@testing-library/react",
+          "range": "^16.3.3",
+          "version": "16.3.3"
+        },
+        {
+          "name": "@types/react",
+          "range": "^19.3.3",
+          "version": "19.3.3"
+        },
+        {
+          "name": "@types/react-dom",
+          "range": "^19.3.0",
+          "version": "19.3.0"
+        },
+        {
+          "name": "@vitejs/plugin-react",
+          "range": "^6.3.1",
+          "version": "6.3.1"
+        },
+        {
+          "name": "jsdom",
+          "range": "^25.0.1",
+          "version": "25.0.1"
+        },
+        {
+          "name": "vite",
+          "range": "^8.4.1",
+          "version": "8.4.1"
+        }
+      ]
+    },
+    {
+      "workspace": "packages/core",
+      "name": "@mto/core",
+      "dependencies": [],
+      "devDependencies": [
+        {
+          "name": "@types/node",
+          "range": "^22.20.7",
+          "version": "22.20.7"
+        },
+        {
+          "name": "xmllint-wasm",
+          "range": "^5.3.0",
+          "version": "5.3.0"
+        }
+      ]
+    }
+  ]
+}

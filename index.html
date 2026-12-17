@@ -294,6 +294,7 @@ path.seg.sel{transform:scale(1.035);}
   gap:10px;
   align-items:center;
   margin-bottom:16px;
+  #active-chip:empty{display:none;}
 }
 .chip{
   display:inline-flex;
@@ -450,6 +451,59 @@ footer.foot a{color:inherit;}
 }
 .download-btn:hover{background:var(--surface-2);}
 
+.dep-sub{
+  font-size:0.74rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:var(--ink-muted);
+  margin:0 0 8px;
+}
+.dep-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(170px,1fr));
+  gap:10px;
+  margin-bottom:18px;
+}
+.dep-tile{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 12px;
+  min-width:0;
+}
+.dep-tile .dn{font-size:0.78rem;color:var(--ink-2);overflow-wrap:anywhere;}
+.dep-tile .dv{font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;}
+.dep-tile .ds{font-size:0.7rem;color:var(--ink-muted);margin-top:2px;overflow-wrap:anywhere;}
+details.dep-all summary{
+  cursor:pointer;
+  font-size:0.85rem;
+  font-weight:600;
+  padding:4px 0;
+}
+.dep-ws{font-family:var(--mono);font-size:0.78rem;margin:14px 0 6px;color:var(--ink);}
+table.dep-table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+table.dep-table th{
+  text-align:left;
+  font-weight:600;
+  font-size:0.72rem;
+  color:var(--ink-muted);
+  padding:4px 8px;
+  border-bottom:1px solid var(--border-strong);
+}
+table.dep-table td{padding:5px 8px;border-bottom:1px dashed var(--grid);overflow-wrap:anywhere;}
+table.dep-table td.mono{font-family:var(--mono);font-size:0.78rem;}
+table.dep-table td.muted{color:var(--ink-muted);}
+.dev-tag{
+  font-size:0.65rem;
+  color:var(--ink-muted);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:1px 6px;
+  margin-left:6px;
+  white-space:nowrap;
+}
+
 @media (max-width: 640px){
   .chart-row{flex-direction:column;align-items:stretch;}
   .donut-wrap{align-self:center;}
@@ -495,6 +549,20 @@ footer.foot a{color:inherit;}
     <div class="kind-legend" id="kind-legend"></div>
   </section>
 
+  <section class="panel" id="deps-panel" style="display:none">
+    <h2>Stack &amp; dependencies <span class="hint" id="deps-hint"></span></h2>
+    <div class="dep-sub">Platform</div>
+    <div class="dep-grid" id="dep-platform"></div>
+    <details class="dep-all">
+      <summary id="dep-key-summary">Key packages</summary>
+      <div class="dep-grid" id="dep-key" style="margin-top:10px"></div>
+    </details>
+    <details class="dep-all">
+      <summary id="dep-all-summary">All direct dependencies</summary>
+      <div id="dep-all"></div>
+    </details>
+  </section>
+
   <section class="panel" id="list-panel" style="display:none">
     <h2>Test case list</h2>
     <div class="controls">
@@ -516,6 +584,7 @@ footer.foot a{color:inherit;}
 <script>
 const DATA_URL = 'data/test-cases.json';
 const HISTORY_URL = 'data/history.json';
+const DEPS_URL = 'data/dependencies.json';
 
 const SLOTS = [
   ['#2a78d6','#3987e5'],
@@ -557,15 +626,16 @@ Promise.all([
     .then(r=>{ if(!r.ok) throw new Error(r.status+' '+r.statusText); return r.json(); }),
   // Optional: a missing/broken history.json shouldn't block the dashboard from loading.
   fetch(HISTORY_URL, {cache:'no-cache'}).then(r=>r.ok ? r.json() : []).catch(()=>[]),
+  fetch(DEPS_URL, {cache:'no-cache'}).then(r=>r.ok ? r.json() : null).catch(()=>null),
 ])
-  .then(([tests, history])=>init(tests, history))
+  .then(([tests, history, deps])=>init(tests, history, deps))
   .catch(err=>{
     const el = document.getElementById('load-state');
     el.classList.add('error');
     el.textContent = `Could not load ${DATA_URL} (${err.message}). If you opened this file directly (file://), serve it over http instead — see README.`;
   });
 
-function init(TESTS, HISTORY){
+function init(TESTS, HISTORY, DEPS){
   document.getElementById('load-state').remove();
   document.getElementById('chart-panel').style.display = '';
   document.getElementById('list-panel').style.display = '';
@@ -605,6 +675,38 @@ function init(TESTS, HISTORY){
     }
     document.getElementById('meta-updated').textContent = text;
     document.getElementById('meta-updated-sep').style.display = '';
+  }
+
+  // ---- stack & dependencies block (data/dependencies.json, optional) ----
+  if(DEPS && Array.isArray(DEPS.packages)){
+    const tile = (name, version, sub)=>
+      `<div class="dep-tile"><div class="dn">${escapeHtml(name)}</div>`
+      + `<div class="dv">${escapeHtml(version || '—')}</div>`
+      + (sub ? `<div class="ds">${escapeHtml(sub)}</div>` : '') + '</div>';
+    document.getElementById('dep-platform').innerHTML =
+      (DEPS.appVersion ? tile('Sto-Sim app', DEPS.appVersion, 'package.json') : '')
+      + (DEPS.platform||[]).map(p=>tile(p.name, p.version, p.source)).join('');
+    document.getElementById('dep-key').innerHTML =
+      (DEPS.key||[]).map(k=>tile(k.name, k.version, `declared ${k.range} · ${k.workspace}`)).join('');
+
+    let total = 0;
+    const rows = (list, dev)=>list.map(d=>{
+      total++;
+      return `<tr><td>${escapeHtml(d.name)}${dev ? '<span class="dev-tag">dev</span>' : ''}</td>`
+        + `<td class="mono">${escapeHtml(d.version || '—')}</td>`
+        + `<td class="mono muted">${escapeHtml(d.range)}</td></tr>`;
+    }).join('');
+    document.getElementById('dep-all').innerHTML = DEPS.packages.map(p=>{
+      const body = rows(p.dependencies, false) + rows(p.devDependencies, true);
+      return body
+        ? `<div class="dep-ws">${escapeHtml(p.workspace)}</div>`
+          + '<table class="dep-table"><thead><tr><th>Package</th><th>Installed</th><th>Declared</th></tr></thead>'
+          + `<tbody>${body}</tbody></table>`
+        : '';
+    }).join('');
+    document.getElementById('dep-all-summary').textContent = `All direct dependencies (${total})`;
+    document.getElementById('deps-hint').textContent = 'from package.json + package-lock.json';
+    document.getElementById('deps-panel').style.display = '';
   }
 
   const CATS = Object.entries(byCat)

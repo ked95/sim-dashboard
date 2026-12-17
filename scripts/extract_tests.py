@@ -135,6 +135,78 @@ def update_history(files, tests):
     return previous
 
 
+# Client-requested "stack & dependencies" block. Direct dependencies only (the lockfile has
+# hundreds of transitive packages): declared range from each workspace's package.json, exact
+# installed version from package-lock.json. Node/Postgres/Keycloak aren't npm packages, so
+# their versions are read from the Dockerfile / CI / docker-compose instead.
+DEPS_PATH = os.path.join(REPO_DIR, "data", "dependencies.json")
+WORKSPACES = ["", "apps/api", "apps/web", "packages/core"]  # "" = repo root
+KEY_PACKAGES = [
+    "typescript", "prisma", "@prisma/client", "fastify", "react", "vite",
+    "vitest", "@playwright/test", "three", "eslint",
+]
+PLATFORM_SOURCES = [
+    # (display name, file relative to repo root, regex capturing the version)
+    ("Node.js", "Dockerfile", r"FROM\s+node:(\d+(?:\.\d+)*)"),
+    ("Node.js", ".github/workflows/ci.yml", r"node-version:\s*['\"]?(\d+(?:\.\d+)*)"),
+    ("PostgreSQL", "docker-compose.yml", r"image:\s*postgres:(\d+(?:\.\d+)*)"),
+    ("Keycloak (local dev IdP)", "docker-compose.yml", r"image:\s*\S*keycloak:(\d+(?:\.\d+)*)"),
+]
+
+
+def read_json(path):
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def resolve_version(lock, ws, name):
+    pkgs = (lock or {}).get("packages", {})
+    for key in (f"{ws}/node_modules/{name}" if ws else None, f"node_modules/{name}"):
+        if key and key in pkgs:
+            return pkgs[key].get("version")
+    return None
+
+
+def extract_dependencies(root):
+    lock = read_json(os.path.join(root, "package-lock.json"))
+    packages = []
+    for ws in WORKSPACES:
+        manifest = read_json(os.path.join(root, ws.replace("/", os.sep), "package.json"))
+        if not manifest:
+            continue
+        entry = {"workspace": ws or "(root)", "name": manifest.get("name"), "dependencies": [], "devDependencies": []}
+        for section in ("dependencies", "devDependencies"):
+            for name, rng in sorted(manifest.get(section, {}).items()):
+                if name.startswith("@mto/"):  # internal workspace packages
+                    continue
+                entry[section].append({"name": name, "range": rng, "version": resolve_version(lock, ws, name)})
+        packages.append(entry)
+
+    key = []
+    for name in KEY_PACKAGES:
+        for p in packages:
+            hit = next((d for d in p["dependencies"] + p["devDependencies"] if d["name"] == name), None)
+            if hit:
+                key.append({**hit, "workspace": p["workspace"]})
+                break
+
+    platform, seen = [], set()
+    for label, rel, pattern in PLATFORM_SOURCES:
+        path = os.path.join(root, rel.replace("/", os.sep))
+        if label in seen or not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            m = re.search(pattern, fh.read())
+        if m:
+            platform.append({"name": label, "version": m.group(1), "source": rel})
+            seen.add(label)
+
+    root_manifest = read_json(os.path.join(root, "package.json")) or {}
+    return {"appVersion": root_manifest.get("version"), "platform": platform, "key": key, "packages": packages}
+
+
 def find_test_files(root):
     files = []
     for d in DIRS:
@@ -184,6 +256,13 @@ def main():
     total_tests = sum(len(f["tests"]) for f in result)
     print(f"Wrote {OUT_PATH}")
     print(f"{len(result)} files, {total_tests} test cases")
+
+    deps = extract_dependencies(ROOT)
+    with open(DEPS_PATH, "w", encoding="utf-8") as fh:
+        json.dump(deps, fh, ensure_ascii=False, indent=2)
+    n_deps = sum(len(p["dependencies"]) + len(p["devDependencies"]) for p in deps["packages"])
+    print(f"Wrote {DEPS_PATH}")
+    print(f"{len(deps['platform'])} platform entries, {len(deps['key'])} key packages, {n_deps} direct dependencies")
 
     previous = update_history(len(result), total_tests)
     print(f"Wrote {HISTORY_PATH}")

@@ -80,6 +80,14 @@ steps in those workflows are infra (checkout, setup-node, npm ci, prisma generat
 rather than named, meaningful steps worth showing to a client, so only the latter are
 listed.
 
+`data/dependencies.json` feeds the "Stack & dependencies" block. `extract_tests.py` writes
+it on every run: direct dependencies only (the lockfile's hundreds of transitive packages
+are left out), with the declared range from each workspace's `package.json` and the exact
+installed version from `package-lock.json`. Node.js, PostgreSQL and Keycloak aren't npm
+packages, so their versions are read from `Dockerfile` / `.github/workflows/ci.yml` /
+`docker-compose.yml`. The "key packages" tiles come from the `KEY_PACKAGES` list in the
+script. The block is optional: if the file is missing, the page simply hides it.
+
 `data/history.json` is a plain array, oldest first:
 
 ```json
